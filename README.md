@@ -1,6 +1,6 @@
 # Battery SOC/SOH Estimation with EKF/UKF and Aging-Aware Modeling
 
-[![Version](https://img.shields.io/badge/version-v1.1.2-blueviolet)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.1.3-blueviolet)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](#quick-start)
 [![CI](https://github.com/Jerry-124/battery-soc-soh-aging-estimation/actions/workflows/ci.yml/badge.svg)](https://github.com/Jerry-124/battery-soc-soh-aging-estimation/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-44-brightgreen)](#verification)
@@ -299,7 +299,7 @@ The current scope covers cell-level lumped electrical modeling, SOC estimation, 
 
 ## Development Roadmap
 
-Completed work includes the 2-RC ECM, Coulomb Counting/EKF/UKF, measured CALCE and Oxford validation, full-life CX2-3 aging analysis, aging-aware observer feedback, robustness matrices, physical input validation, secure dataset download checks, the v1.1.1 scientific-semantics corrections, and the v1.1.2 reproducibility/terminology consistency patch.
+Completed work includes the 2-RC ECM, Coulomb Counting/EKF/UKF, measured CALCE and Oxford validation, full-life CX2-3 aging analysis, aging-aware observer feedback, robustness matrices, physical input validation, secure dataset download checks, the v1.1.1 scientific-semantics corrections, the v1.1.2 reproducibility and terminology patch, and [v1.1.3 online resistance adaptation](#online-resistance-adaptation).
 
 Potential extensions include SOC-dependent ECM parameter maps, stricter cross-cell identification/validation splits, temperature-dependent parameters, joint online SOC-SOH estimation, and broader measured dynamic-profile comparisons.
 

@@ -2,6 +2,12 @@
 
 Notable stable releases are documented below. Historical results are preserved as they were reported for each release; later corrections are not retroactively substituted into earlier entries.
 
+## [1.1.3] - 2026-12-12
+
+- Added optional online resistance estimation with forgetting-factor recursive least squares and an adaptive EKF. The fixed estimators remain unchanged.
+- Included [150 paired semi-empirical trials](results/metrics/online_resistance.csv) comparing the fixed EKF, R0-only updates and shared resistance scaling. The shared factor reduced SOC error under the tested resistance mismatches and slightly increased error with matched parameters.
+- Added ten regression tests for resistance tracking, bringing the suite to 44 tests.
+
 ## [1.1.2] - 2026-09-09
 
 ### Summary
