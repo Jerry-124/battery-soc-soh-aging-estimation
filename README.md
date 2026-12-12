@@ -3,7 +3,7 @@
 [![Version](https://img.shields.io/badge/version-v1.1.2-blueviolet)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](#quick-start)
 [![CI](https://github.com/Jerry-124/battery-soc-soh-aging-estimation/actions/workflows/ci.yml/badge.svg)](https://github.com/Jerry-124/battery-soc-soh-aging-estimation/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-34-brightgreen)](#verification)
+[![Tests](https://img.shields.io/badge/tests-44-brightgreen)](#verification)
 
 A reproducible Battery Management System (BMS) research project for lithium-ion battery modeling, State of Charge (SOC) estimation, State of Health (SOH) tracking, and aging-aware observer adaptation. The repository combines synthetic benchmarks with public CALCE and Oxford measured-data validation and keeps measured, synthetic, and semi-empirical claims explicitly separated.
 
@@ -116,7 +116,7 @@ Dataset downloaders validate HTTPS hosts and redirect destinations and verify ex
 
 ## Verification
 
-The current suite contains **34 pytest tests**. GitHub Actions validates Python 3.10 and 3.12 and runs dependency checks, source compilation, pytest, Ruff linting, and Ruff formatting checks.
+The current suite contains **44 pytest tests**. GitHub Actions validates Python 3.10 and 3.12 and runs dependency checks, source compilation, pytest, Ruff linting, and Ruff formatting checks.
 
 Regression coverage includes estimator recovery, finite physical-parameter validation, measured-data parsing, download security, ECM fitting, robustness aggregation, exact piecewise-linear OCV derivative semantics, true full-state open-loop voltage propagation, reference-SOC-conditioned diagnostics, Oxford retention/rated-SOH denominator definitions, CX2 capacity-retention naming, custom-output isolation, and the public Markdown report-generator contract.
 
@@ -223,6 +223,39 @@ The high parameter-uncertainty errors are intentionally retained because they qu
 
 ![Initial-SOC, noise, and parameter robustness](results/figures/robustness_matrix.png)
 
+## Online resistance adaptation
+
+Run `python scripts/benchmark_resistance.py` from the project root. The
+[paired results](results/metrics/online_resistance.csv) contain 150 trials
+across seeds 512–521. Each seed uses the same simulated current profile and
+measurement noise for all three EKF variants and all five initial resistance
+scales. The cell condition comes from the CX2-3 checkpoint. Capacity is fixed
+at the generating value to isolate resistance mismatch.
+
+At current steps of at least 0.5 A, the estimator subtracts predicted OCV
+and polarization drift from the voltage change. Scalar recursive least squares
+estimates the ohmic resistance ratio with a forgetting factor of 0.97 on
+accepted steps and bounds of 0.5–1.5 relative to the starting estimate.
+A correction becomes active at the next sample. The shared variant assumes
+R0, R1 and R2 change proportionally, matching this experiment's perturbation.
+The R0-only ablation makes no such assumption. Existing filters remain unchanged.
+
+Mean per-run SOC RMSE after 300 s, in percentage points:
+
+| Initial resistance / true | Fixed EKF | Adapt R0 | Shared factor |
+|---:|---:|---:|---:|
+| 0.8 | 3.999 | 2.396 | 0.786 |
+| 0.9 | 2.338 | 1.636 | 0.894 |
+| 1.0 | 0.921 | 0.942 | 0.971 |
+| 1.1 | 2.161 | 0.817 | 0.812 |
+| 1.2 | 6.546 | 1.631 | 0.627 |
+
+The matched case shows a small noise penalty. With weak excitation or
+uncertain initial polarization, better resistance recovery can coexist with
+higher SOC error on a particular trace. Use the fixed estimator as a baseline.
+These are semi-empirical results. Measured dynamic-voltage validation with
+independent variations of the three resistances remains open.
+
 ## Data Provenance and Reproducibility
 
 - CALCE and Oxford raw data are downloaded from their public sources and are not redistributed in the repository.
@@ -251,7 +284,7 @@ battery-soc-soh-aging-estimation/
 |   |-- health/                    # Health metrics and adaptation
 |   |-- identification/            # Pulse-relaxation fitting
 |   `-- evaluation/                # Accuracy and voltage metrics
-|-- tests/                         # 34 automated tests
+|-- tests/                         # 44 automated tests
 `-- results/
     |-- metrics/                   # Machine-readable outputs
     |-- reports/                   # Human-readable summaries
